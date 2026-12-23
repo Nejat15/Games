@@ -51,15 +51,23 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 .shutter .play{background:#1c1b20;color:#e6e2d6;border-radius:4px}
 .shutter:hover .play{background:#3a3942}
 
-/* Mythopolis: pointing at it brings on the evening, and the lanterns are lit. */
+/* Mythopolis: pointing at it grows the town from one hearth, then evening falls and the lanterns are lit. */
 .mythopolis{background:#0f4f86;color:#fff}
 .mythopolis .photo{background-image:url(img/mythopolis-day.webp)}
 .mythopolis .photo,.mythopolis .photo i{background-position:60% 45%}
-.mythopolis .photo i{transition:opacity 1.5s ease-out}
+.mythopolis .photo i{transition:opacity 1.2s ease-out}
+.mythopolis .photo i:nth-child(1){background-image:url(img/mythopolis-0.webp);--d:0.0s}
+.mythopolis .photo i:nth-child(2){background-image:url(img/mythopolis-1.webp);--d:0.75s}
+.mythopolis .photo i:nth-child(3){background-image:url(img/mythopolis-2.webp);--d:1.5s}
+.mythopolis .photo i:nth-child(4){background-image:url(img/mythopolis-3.webp);--d:2.25s}
+.mythopolis .photo i:nth-child(5){background-image:url(img/mythopolis-4.webp);--d:3.0s}
+.mythopolis .photo i:nth-child(6){background-image:url(img/mythopolis-5.webp);--d:3.75s}
+.mythopolis .day{background-image:url(img/mythopolis-day.webp);--d:4.5s}
 .mythopolis .dusk{background-image:url(img/mythopolis-dusk.webp)}
 .mythopolis .night{background-image:url(img/mythopolis-night.webp)}
-.mythopolis:is(:hover,:has(:focus-visible),.on) .photo i{opacity:1;transition:opacity 2.2s ease-in-out}
-.mythopolis:is(:hover,:has(:focus-visible),.on) .photo .night{transition:opacity 2.8s ease-in-out 1.9s}
+.mythopolis:is(:hover,:has(:focus-visible),.on) .photo i{opacity:1;transition:opacity .5s ease-in-out var(--d)}
+.mythopolis:is(:hover,:has(:focus-visible),.on) .photo .dusk{transition:opacity 2.2s ease-in-out 5.7s}
+.mythopolis:is(:hover,:has(:focus-visible),.on) .photo .night{transition:opacity 2.6s ease-in-out 7.4s}
 .mythopolis h2{font-family:Cinzel,Georgia,serif;font-weight:700;--k:.86}
 .mythopolis .play{background:#e0b43a;color:#1b2f3a;border-radius:24px}
 .mythopolis:hover .play{background:#f2cb58}
@@ -145,7 +153,7 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
   <!-- Mythopolis -->
   <article class="game mythopolis">
     <div class="tile">
-      <div class="photo"><i class="dusk"></i><i class="night"></i></div>
+      <div class="photo"><i></i><i></i><i></i><i></i><i></i><i></i><i class="day"></i><i class="dusk"></i><i class="night"></i></div>
       <h2>Mythopolis</h2>
       <p class="about">Cozy, almost-idle 3D town builder where you grow a Greek settlement under a patron god.</p>
       <a class="play" href="https://nejat15.github.io/Mythopolis/">Play<span> Mythopolis</span></a>
@@ -181,7 +189,7 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 <!-- Phones have no pointer to hover with, so each picture takes one turn when the page opens. -->
 <script>
 if (matchMedia('(hover:none)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const games = [...document.querySelectorAll('.game')], stay = { shutter: 1500, mythopolis: 6500, chum: 4200, skybound: 6000 };
+  const games = [...document.querySelectorAll('.game')], stay = { shutter: 1500, mythopolis: 11500, chum: 4200, skybound: 6000 };
   let turn = 0;
   const play = async () => {
     const mine = ++turn;
