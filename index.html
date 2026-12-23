@@ -57,11 +57,11 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#e3e7e6;col
 .mythopolis{background:#0f4f86;color:#fff}
 .mythopolis .photo{background-image:url(img/mythopolis-day.webp)}
 .mythopolis .photo,.mythopolis .photo i{background-position:60% 45%}
-.mythopolis .photo i{transition:opacity .9s ease-out}
+.mythopolis .photo i{transition:opacity 1.5s ease-out}
 .mythopolis .dusk{background-image:url(img/mythopolis-dusk.webp)}
 .mythopolis .night{background-image:url(img/mythopolis-night.webp)}
-.mythopolis:is(:hover,:has(:focus-visible),.on) .photo i{opacity:1;transition:opacity 1s linear}
-.mythopolis:is(:hover,:has(:focus-visible),.on) .photo .night{transition:opacity 1.3s ease-out .9s}
+.mythopolis:is(:hover,:has(:focus-visible),.on) .photo i{opacity:1;transition:opacity 2.2s ease-in-out}
+.mythopolis:is(:hover,:has(:focus-visible),.on) .photo .night{transition:opacity 2.8s ease-in-out 1.9s}
 .mythopolis h2{font-family:Cinzel,Georgia,serif;font-weight:700;--k:.86}
 .mythopolis .play{background:#e0b43a;color:#1b2f3a;border-radius:24px}
 .mythopolis:hover .play{background:#f2cb58}
@@ -190,7 +190,7 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#e3e7e6;col
 <!-- Phones have no pointer to hover with, so each picture takes one turn when the page opens. -->
 <script>
 if (matchMedia('(hover:none)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const games = [...document.querySelectorAll('.game')], stay = { shutter: 1500, mythopolis: 4200, chum: 4200, skybound: 6000 };
+  const games = [...document.querySelectorAll('.game')], stay = { shutter: 1500, mythopolis: 6500, chum: 4200, skybound: 6000 };
   let turn = 0;
   const play = async () => {
     const mine = ++turn;
