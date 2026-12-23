@@ -27,7 +27,12 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 
 /* One tile: picture on the left, words on the right. Sizes follow the tile. */
 .photo i{position:absolute;inset:0;background-size:cover;opacity:0;will-change:opacity}
-.game{position:relative;container-type:size;min-width:0;overflow:hidden}
+.game{position:relative;container-type:size;min-width:0;overflow:hidden;border:18px solid transparent;border-image:var(--border) 18 round}
+/* Each game has a frame of its own: film, Greek key, rope and crane girder. */
+.shutter{--border:url(img/border-film.svg)}
+.mythopolis{--border:url(img/border-key.svg)}
+.chum{--border:url(img/border-rope.svg)}
+.skybound{--border:url(img/border-girder.svg)}
 .tile{height:100%;display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;--pad:clamp(18px,5cqw,48px)}
 .tile>*{grid-column:2;margin:0 var(--pad)}
 .tile .photo{grid-column:1;grid-row:1/-1;margin:0;position:relative;background-size:cover}
@@ -41,7 +46,7 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 .game:active .play{filter:brightness(.88)}
 
 /* Shutter: an instant print lying in the dark. Pointing at it fires the flash. */
-.shutter{padding:clamp(5px,1.4vw,20px);background:#0b0a09}
+.shutter{padding:clamp(4px,.8vw,12px);background:#0b0a09}
 .shutter .tile{--k:1.12;--pad:clamp(12px,4.4cqw,40px);padding:clamp(6px,2.2cqw,16px);background:#e6e2d6;color:#3b3a35}
 .shutter .photo,.shutter .photo i{background:url(img/shutter-dark.webp) 50% 62%/cover}
 .shutter .photo i{background-image:url(img/shutter-lit.webp);transition:opacity 1.1s ease-out}
@@ -71,7 +76,6 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 .mythopolis h2{font-family:Cinzel,Georgia,serif;font-weight:700;--k:.86}
 .mythopolis .play{background:#e0b43a;color:#1b2f3a;border-radius:24px}
 .mythopolis:hover .play{background:#f2cb58}
-.mythopolis .key{position:absolute;left:0;right:0;bottom:0;height:18px;margin:0;background:#0b3d69 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath d='M0 15h19V3H4v8h9V7H8' fill='none' stroke='%23e0b43a' stroke-width='2'/%3E%3C/svg%3E") 0 0/22px 18px repeat-x}
 
 /* Chum: a ship on black water. Pointing at it brings up what is underneath. */
 .chum{background:#0b0a09;color:#d0c6b0}
@@ -108,10 +112,13 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 @media (max-width:859px) and (orientation:portrait),(max-width:639px){
   .games{grid-template-columns:1fr;grid-template-rows:minmax(150px,1.2fr) minmax(112px,.86fr) minmax(136px,1.08fr) minmax(112px,.86fr);grid-auto-rows:minmax(132px,auto)}
 }
-@media (max-width:349px){.games{grid-template-rows:172px 128px 158px 128px}}
+@media (max-width:349px){.games{grid-template-rows:186px 138px 168px 138px}}
 /* Phones held sideways: two by two, tighter. */
 @media (max-height:500px) and (min-width:640px){.games{grid-template-rows:minmax(165px,1.29fr) minmax(128px,1fr);grid-auto-rows:minmax(138px,auto)}.shutter{padding:5px}}
 @media (max-height:500px) and (min-width:640px) and (max-width:739px){.games{grid-template-rows:182px 150px}}
+/* Phones: a slimmer strip under each game, and down the middle when held sideways. */
+@media (max-width:639px),(max-height:500px){.game{border-width:0 0 10px}}
+@media (max-height:500px) and (min-width:640px){.game:nth-child(odd){border-right-width:10px}}
 /* Small tiles: the Play button moves up beside the title to leave room for the words. */
 @container (max-height:225px) or (max-width:420px){
   .tile{grid-template-columns:32% minmax(0,1fr);--pad:13px}
@@ -121,7 +128,6 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
   .tile .play{grid-row:2;justify-self:end;align-self:center;min-height:28px;margin:0 var(--pad)!important;padding:0 13px;font-size:13.5px}
   .shutter .play{font-size:13.5px}
   .play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .mythopolis .key{display:none}
 }
 
 /* Phones: a gentler flash. Motion turned down: still pictures, with the hallway lit. */
@@ -157,7 +163,6 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
       <h2>Mythopolis</h2>
       <p class="about">Cozy, almost-idle 3D town builder where you grow a Greek settlement under a patron god.</p>
       <a class="play" href="https://nejat15.github.io/Mythopolis/">Play<span> Mythopolis</span></a>
-      <div class="key"></div>
     </div>
   </article>
 
