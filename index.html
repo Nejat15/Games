@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Games</title>
-<meta name="description" content="Free games to play in your browser: Shutter, Mythopolis, Chum, Skybound and Mafia.">
+<meta name="description" content="Free games to play in your browser: Shutter, Mythopolis, Chum, Skybound, Mafia and Kafadan Gelme.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%230b0a09'/%3E%3Crect x='16' width='16' height='32' fill='%23125a96'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e6e2d6'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Archivo;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/archivo-500.woff2) format('woff2')}
@@ -16,6 +16,8 @@
 @font-face{font-family:FellSC;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/fell-sc.woff2) format('woff2')}
 @font-face{font-family:Caesar;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/caesar-dressing.woff2) format('woff2')}
 @font-face{font-family:Limelight;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/limelight.woff2) format('woff2')}
+@font-face{font-family:Paytone;font-display:swap;src:url(fonts/paytone.woff2) format('woff2')}
+@font-face{font-family:Paytone;font-display:swap;src:url(fonts/paytone-tr.woff2) format('woff2');unicode-range:U+11E-11F,U+130,U+15E-15F}
 
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
@@ -29,13 +31,13 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 /* One tile: picture on the left, words on the right. Sizes follow the tile. */
 .photo i{position:absolute;inset:0;background-size:cover;opacity:0;will-change:opacity}
 .game{position:relative;container-type:size;min-width:0;overflow:hidden;border:18px solid transparent;border-image:var(--border) 18 round}
-/* Each game has a frame of its own: film, Greek key, rope, crane girder and card suits. */
+/* Each game has a frame of its own: film, Greek key, rope, crane girder, card suits and evil-eye beads. */
 .shutter{--border:url(img/border-film.svg)}
 .mythopolis{--border:url(img/border-key.svg)}
 .chum{--border:url(img/border-rope.svg)}
 .skybound{--border:url(img/border-girder.svg)}
 .mafia{--border:url(img/border-suits.svg)}
-.wip{--border:url(img/border-sketch.svg)}
+.kafadan{--border:url(img/border-nazar.svg)}
 .tile{height:100%;display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;--pad:clamp(16px,5cqw,40px)}
 .tile>*{grid-column:2;margin:0 var(--pad)}
 .tile .photo{grid-column:1;grid-row:1/-1;margin:0;position:relative;background-size:cover}
@@ -127,26 +129,50 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
 .mafia .play{background:#fffdfa;color:#17100f;border-radius:12px}
 .mafia:hover .play{background:#ffe3d8}
 
-/* The next game: a dashed outline that sketches itself in. */
-.wip{background:#1d2429;color:#c9d4d9}
-.wip .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.wip svg{width:min(46cqw,60cqh);fill:none;stroke:#90a2ab;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.wip .plan{stroke-dasharray:1.5 5;opacity:.75}
-.wip .ink{stroke:#eef4f6;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 0s .5s,opacity .5s}
-.wip:is(:hover,.on) .ink{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 2.2s ease-in-out,opacity .1s}
-.wip h2{font-weight:700;letter-spacing:-.01em;margin-top:clamp(8px,4cqh,18px);color:#eef4f6;--k:.86}
+/* Kafadan Gelme: the cat has a word on its forehead. Pointing at it runs through a round until it gets one right. */
+.kafadan{background:#ffc92b;color:#35113c}
+.kafadan .tile{isolation:isolate}
+.kafadan .photo{z-index:-1}
+.kafadan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kafadan svg text{font-family:Paytone,sans-serif;fill:#e63a2e;opacity:0}
+.kafadan svg .w0{opacity:1}
+.kafadan svg .w5{fill:#fff}
+.kafadan .face{fill:#fff}
+.kafadan .flip,.kafadan .cat,.kafadan .tail{transform-box:fill-box;transform-origin:50% 50%}
+.kafadan .cat{transform-origin:50% 100%}
+.kafadan .tail{transform-origin:0 100%}
+.kafadan .eyes{transition:transform .3s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .eyes{transform:translateY(-5px)}
+.kafadan:is(:hover,:has(:focus-visible),.on) .tail{animation:sway 1.5s ease-in-out infinite}
+.kafadan:is(:hover,:has(:focus-visible),.on) .flip{animation:flip .9s linear .25s 5}
+.kafadan:is(:hover,:has(:focus-visible),.on) .cat{animation:cheer .5s ease-out 4.05s 2}
+.kafadan:is(:hover,:has(:focus-visible),.on) .w0{opacity:0;transition:opacity 0s .39s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .w5{opacity:1;transition:opacity 0s 3.99s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .face{fill:#007d80;transition:fill 0s 3.99s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .w1{animation:word .9s 0.39s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .w2{animation:word .9s 1.29s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .w3{animation:word .9s 2.19s}
+.kafadan:is(:hover,:has(:focus-visible),.on) .w4{animation:word .9s 3.09s}
+@keyframes sway{50%{transform:rotate(9deg)}}
+@keyframes flip{16%{transform:scaleY(0)}32%,100%{transform:scaleY(1)}}
+@keyframes word{from,to{opacity:1}}
+@keyframes cheer{40%{transform:scaleY(1.05)}}
+.kafadan h2{font-family:Paytone,sans-serif;--k:.74}
+.kafadan h2 small{display:block;margin-top:.2em;font-size:.62em}
+.kafadan .play{background:#cf3024;color:#fff;border-radius:16px}
+.kafadan:hover .play{background:#b3261b}
 
 /* Tablets and smaller windows: two across, three down. */
 @media (max-width:1239px){.games{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(186px,1fr)}}
 /* Phones held upright: six rows, each as tall as its words need. */
 @media (max-width:639px){
-  .games{grid-template-columns:1fr;grid-template-rows:minmax(134px,1.34fr) minmax(92px,.92fr) minmax(126px,1.26fr) minmax(106px,1.06fr) minmax(84px,.84fr) minmax(42px,.42fr)}
+  .games{grid-template-columns:1fr;grid-template-rows:minmax(141px,1.41fr) minmax(91px,0.91fr) minmax(118px,1.18fr) minmax(101px,1.01fr) minmax(80px,0.8fr) minmax(109px,1.09fr)}
 }
-@media (max-width:389px){.games{grid-template-rows:minmax(142px,1.42fr) minmax(96px,.96fr) minmax(132px,1.32fr) minmax(110px,1.1fr) minmax(80px,.8fr) minmax(40px,.4fr)}}
-@media (max-width:349px){.games{grid-template-rows:182px 128px 162px 128px 100px 44px}}
+@media (max-width:389px){.games{grid-template-rows:minmax(139px,1.39fr) minmax(90px,0.9fr) minmax(127px,1.27fr) minmax(104px,1.04fr) minmax(74px,0.74fr) minmax(102px,1.02fr)}}
+@media (max-width:349px){.games{grid-template-rows:182px 128px 162px 128px 100px 140px}}
 /* Phones held sideways: two across, tighter. */
-@media (max-height:500px) and (min-width:640px){.games{grid-template-columns:1fr 1fr;grid-template-rows:minmax(140px,1.4fr) minmax(116px,1.16fr) minmax(80px,.8fr)}}
-@media (max-height:500px) and (min-width:640px) and (max-width:739px){.games{grid-template-rows:172px 158px 80px}}
+@media (max-height:500px) and (min-width:640px){.games{grid-template-columns:1fr 1fr;grid-template-rows:minmax(137px,1.37fr) minmax(108px,1.08fr) minmax(95px,0.95fr)}}
+@media (max-height:500px) and (min-width:640px) and (max-width:739px){.games{grid-template-rows:172px 158px 118px}}
 /* Phones: a slimmer strip under each game, and down the middle when held sideways. */
 @media (max-width:639px),(max-height:500px){.game{border-width:0 0 9px}.shutter{padding:4px}}
 @media (max-height:500px) and (min-width:640px){.game:nth-child(odd){border-right-width:9px}}
@@ -156,17 +182,22 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
   .shutter .tile{--pad:10px;padding:5px}
   .about{line-height:1.3;margin-top:3px!important}
   .warn{margin-top:2px!important;line-height:1.3}
-  .wip .tile{flex-direction:row;gap:12px}
-  .wip .tile>*{margin:0}
-  .wip svg{width:min(20cqw,90cqh)}
   .chum .about{line-height:1.2}
+  .kafadan h2{--k:.8}
+  .kafadan h2 small{margin-top:1px}
   .tile .play{grid-row:2;justify-self:end;align-self:center;min-height:28px;margin:0 var(--pad)!important;padding:0 13px;font-size:13.5px}
   .shutter .play{font-size:13.5px}
   .play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 
-/* A strip too thin for the drawing: just the words. */
-@container (max-height:60px){.wip svg{display:none}.wip h2{font-size:18px}}
+/* The narrowest and shortest phones: slightly smaller words. */
+@media (max-width:389px),(max-height:500px){
+  .game .about{font-size:12.5px;line-height:1.27}
+  .game .warn{font-size:12px;line-height:1.25}
+  .chum .about{font-size:14px;line-height:1.18}
+  .chum .warn{font-size:13px}
+  .kafadan h2{--k:.74}
+}
 
 /* Phones: a gentler flash. Motion turned down: still pictures, with the hallway lit. */
 @media (hover:none){.shutter:is(:hover,:has(:focus-visible),.on) .photo i{transition-duration:.5s}}
@@ -175,7 +206,7 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
   .game:not(.shutter):not(.chum) .photo i{opacity:0!important}
   .shutter .photo i{opacity:1}
   .mafia .card,.mafia .card div{transform:none!important;transition:none!important}
-  .wip .ink{transition:none!important}
+  .kafadan *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -237,21 +268,45 @@ body{min-height:100svh;display:flex;flex-direction:column;background:#0b0a09;col
     </div>
   </article>
 
-  <!-- The sixth game goes here -->
-  <article class="game wip">
+  <!-- Kafadan Gelme -->
+  <article class="game kafadan">
     <div class="tile">
-      <svg viewBox="0 0 120 80" aria-hidden="true"><g class="plan"><path d="M36 14H84C104 14 112 34 114 56C115 72 100 74 92 62L86 54H34L28 62C20 74 5 72 6 56C8 34 16 14 36 14Z"/></g><g class="ink"><path pathLength="1" d="M36 14H84C104 14 112 34 114 56C115 72 100 74 92 62L86 54H34L28 62C20 74 5 72 6 56C8 34 16 14 36 14Z"/><path pathLength="1" d="M38 25V43M29 34H47"/><path pathLength="1" d="M81 40a4 4 0 1 0 .1 0M91 29a4 4 0 1 0 .1 0"/></g></svg>
-      <h2>(wip)</h2>
-      <p class="about">Another game is on its way.</p>
+      <div class="photo"><svg viewBox="92 22 222 278" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<g fill="#ffd75f"><path d="M-900 300V205h600l40-28 40 28v-30h60v-26l34-24 34 24v50h50v-40h54v-34l30-22 30 22v80h270v-62l36-26 36 26v-32h70v54l40-28 40 28h640v110z"/></g>
+<path d="M-900 300v-38h600q190-52 340-18t330-12 330 16h600v52z" fill="#f7b200"/>
+<g class="cat" stroke-linejoin="round" stroke-linecap="round">
+<path class="tail" d="M252 280q74 0 66-58-4-26 14-34" fill="none" stroke="#35113c" stroke-width="20"/>
+<path d="M132 300q-6-92 68-92t68 92z" fill="#fffdf7"/>
+<path d="M226 212q46 14 42 88h-34q12-44-8-88z" fill="#e2d3dd"/>
+<path d="M120 88l6-54q34 8 46 30h56q12-22 46-30l6 54q14 24 8 56-10 62-88 62t-88-62q-6-32 8-56z" fill="#fffdf7"/>
+<path d="M228 64q12-22 46-30l6 54q14 24 8 56-3 20-15 34-2-54-45-114z" fill="#35113c"/>
+<path d="M120 88l6-54q34 8 46 30-34 14-52 24z" fill="#e8862f"/>
+<path d="M133 48q16 6 24 17l-22 12zM267 48q-16 6-24 17l22 12z" fill="#f49a9a"/>
+<ellipse cx="164" cy="146" rx="17" ry="19" fill="#0fa3a3"/><ellipse cx="236" cy="146" rx="17" ry="19" fill="#ffc92b"/>
+<g class="eyes"><ellipse cx="164" cy="140" rx="7" ry="12" fill="#1d0722"/><ellipse cx="236" cy="140" rx="7" ry="12" fill="#1d0722"/>
+<circle cx="168" cy="134" r="4" fill="#fff"/><circle cx="240" cy="134" r="4" fill="#fff"/></g>
+<path d="M193 162h14l-7 8z" fill="#e63a2e"/><path d="M200 170q-2 11-13 9m13-9q2 11 13 9" fill="none" stroke="#7a4a80" stroke-width="3"/>
+<path d="M134 164l-34-5m34 14l-32 6M268 164l34-5m-34 14l32 6" stroke="#7a4a80" stroke-width="2.5"/>
+<path d="M146 207q54 24 108 0l3 13q-57 26-114 0z" fill="#e63a2e"/>
+<circle cx="200" cy="233" r="14" fill="#1747b8"/><circle cx="200" cy="233" r="8.5" fill="#fff"/><circle cx="200" cy="233" r="5.5" fill="#6fc4ee"/><circle cx="200" cy="233" r="2.6" fill="#111"/>
+<g transform="rotate(-4 200 92)"><rect x="131" y="67" width="142" height="58" rx="11" fill="#35113c" opacity=".25"/><g class="flip"><rect class="face" x="129" y="61" width="142" height="58" rx="11" stroke="#35113c" stroke-width="5"/><text class="w0" x="200" y="103" text-anchor="middle" font-size="36">kedi</text><text class="w1" x="200" y="103" text-anchor="middle" font-size="36">simit</text><text class="w2" x="200" y="103" text-anchor="middle" font-size="36">ghost</text><text class="w3" x="200" y="103" text-anchor="middle" font-size="36">köfte</text><text class="w4" x="200" y="103" text-anchor="middle" font-size="36">pizza</text><text class="w5" x="201" y="100" text-anchor="middle" font-size="29">Doğru!</text></g></g>
+<path d="M112 262q-22-86 14-150 8-12 20-7 12 6 7 19-22 62 8 118z" fill="#fffdf7"/><path d="M288 262q22-86-14-150-8-12-20-7-12 6-7 19 22 62-8 118z" fill="#35113c"/>
+<path d="M130 116l8 4m-4-10l9 4M270 116l-8 4m4-10l-9 4" stroke="#a07aa5" stroke-width="2.5"/>
+</g></svg></div>
+      <h2 lang="tr">Kafadan Gelme<small lang="en">From The Dome</small></h2>
+      <p class="about">A forehead word-guessing party game in Turkish and English. Runs in the browser, on one mobile.</p>
+      <a class="play" href="https://nejat15.github.io/Kafadan/">Play<span> Kafadan</span></a>
     </div>
   </article>
+
+  <!-- Add the next game here -->
 
 </main>
 
 <!-- Phones have no pointer to hover with, so each picture takes one turn when the page opens. -->
 <script>
 if (matchMedia('(hover:none)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const games = [...document.querySelectorAll('.game')], stay = { shutter: 1500, mythopolis: 11500, chum: 4200, skybound: 6000, mafia: 4800, wip: 3200 };
+  const games = [...document.querySelectorAll('.game')], stay = { shutter: 1500, mythopolis: 11500, chum: 4200, skybound: 6000, mafia: 4800, kafadan: 6200 };
   let turn = 0;
   const play = async () => {
     const mine = ++turn;
